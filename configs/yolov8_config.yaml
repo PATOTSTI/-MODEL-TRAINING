@@ -1,0 +1,62 @@
+# =============================================================================
+# YOLOv8 Dataset Configuration
+# Project : Oil-in-Water Detection (Drone Imagery)
+# Author  : <Your Name>
+# Date    : 2026
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Paths
+# All paths are relative to THIS file's location (configs/).
+# YOLOv8 resolves them relative to the directory where you run train.py.
+# Tip: use absolute paths to avoid any ambiguity, e.g.:
+#   path: C:/Users/bicee/Desktop/Thesis/data
+# ---------------------------------------------------------------------------
+path: ../data          # Root dataset directory
+
+train: train/images    # Training images   (relative to `path`)
+val:   valid/images    # Validation images (relative to `path`)
+test:  test/images     # Test images       (relative to `path`)
+
+# ---------------------------------------------------------------------------
+# Classes
+# nc    : number of object classes
+# names : list of class names (index order MUST match your Roboflow labels)
+#
+# Oil-spill detection  → 1 class.
+# "Clean water" is the background — images with no spill simply have an
+# empty label file (.txt with no lines).  Do NOT add a "clean_water" class
+# unless you explicitly drew bounding boxes around clean regions in Roboflow.
+#
+# If your Roboflow project has multiple classes (e.g. oil_spill + sheen),
+# increase nc and add the extra names here in the same index order.
+# ---------------------------------------------------------------------------
+nc: 1
+names:
+  0: oil_spill
+
+# ---------------------------------------------------------------------------
+# Training hyperparameters (read by train.py, not native YOLO YAML keys)
+# These are used as defaults and can all be overridden from the CLI.
+# ---------------------------------------------------------------------------
+imgsz:   640    # Input resolution in pixels — higher = more detail, more VRAM
+                # Common values: 416 (low VRAM), 640 (default), 800 (high VRAM)
+
+batch:   16     # Images per gradient-update step
+                # Reduce if you get CUDA out-of-memory errors:
+                #   small  model → try 16 first, drop to 8 if OOM
+                #   medium model → start at 8
+                #   large  model → start at 4
+
+epochs:  100    # Total training epochs
+                # < 300 images  → 50–80 epochs
+                # 300–1000      → 100–150 epochs
+                # > 1000        → 150–200 epochs
+
+patience: 20    # Early-stop: halt if val mAP doesn't improve for this many epochs
+
+workers: 4      # DataLoader threads — reduce to 0 on Windows if you see
+                # multiprocessing errors during training
+
+cache:   false  # Cache images in RAM for faster epochs
+                # Set to true only if your dataset fits in RAM (< ~4 GB)

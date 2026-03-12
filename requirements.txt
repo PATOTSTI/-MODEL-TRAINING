@@ -1,0 +1,41 @@
+# =============================================================================
+# requirements.txt — Oil Spill Detection / YOLOv8 Thesis Project
+# =============================================================================
+# Install PyTorch with CUDA FIRST (see README / Step 2 notes), then:
+#   pip install -r requirements.txt
+#
+# PyTorch (CUDA 12.1) — install separately:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# =============================================================================
+
+# Core ML framework
+ultralytics>=8.1.0          # YOLOv8 + training utilities
+
+# Deep learning (versions pinned for CUDA 12.1 compatibility)
+torch>=2.2.0
+torchvision>=0.17.0
+torchaudio>=2.2.0
+
+# Computer vision
+opencv-python>=4.9.0
+
+# Data science
+numpy>=1.26.0
+pandas>=2.2.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+Pillow>=10.2.0
+
+# Utilities
+pyyaml>=6.0.1
+tqdm>=4.66.0
+scipy>=1.12.0
+
+# Experiment tracking (optional — comment out if not used)
+tensorboard>=2.16.0
+# wandb>=0.16.0             # Uncomment to enable Weights & Biases logging
+
+# Notebook support
+jupyter>=1.0.0
+ipykernel>=6.29.0
+ipywidgets>=8.1.0

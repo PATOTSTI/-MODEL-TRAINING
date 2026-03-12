@@ -1,0 +1,64 @@
+# =============================================================================
+# .gitignore — YOLOv8 Oil Spill Detection Project
+# =============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Dataset images & labels (large binary files — use Git LFS or cloud storage)
+data/train/images/*
+data/train/labels/*
+data/valid/images/*
+data/valid/labels/*
+data/test/images/*
+data/test/labels/*
+!data/**/.gitkeep           # Keep directory structure in Git
+
+# YOLOv8 training runs (large — back up separately)
+runs/
+
+# Exported models
+models/*.pt
+models/*.onnx
+models/*.tflite
+models/*.mlmodel
+!models/.gitkeep
+
+# Logs
+logs/*.png
+logs/*.csv
+!logs/.gitkeep
+
+# Pre-trained weights in root
+*.pt
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+.idea/
+*.suo
+*.user
+
+# Secrets / credentials
+.env
+secrets.yaml

@@ -1,0 +1,22 @@
+# Drop your dataset .zip file into this folder.
+#
+# Then run ONE of the following:
+#
+#   Option A — prepare only:
+#       python scripts/prepare_data.py ingest
+#
+#   Option B — prepare + train in one step:
+#       python train.py --prepare
+#
+# The script will:
+#   1. Find the .zip file in this folder.
+#   2. Extract it to a temporary directory.
+#   3. Auto-detect the images/ and labels/ layout inside the archive.
+#   4. Split the data 70% train / 20% valid / 10% test  (deterministic, seed=42).
+#   5. Copy everything to the correct training paths:
+#        data/train/images   data/train/labels
+#        data/valid/images   data/valid/labels
+#        data/test/images    data/test/labels
+#
+# To change the split ratio, add --ratio TRAIN VAL TEST, e.g.:
+#   python scripts/prepare_data.py ingest --ratio 0.8 0.1 0.1
